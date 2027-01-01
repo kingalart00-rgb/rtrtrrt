@@ -1,0 +1,8 @@
+name: PvPTrainingBot
+version: 1.0.0
+main: training.TrainingPlugin
+api-version: '26.1'
+commands:
+  training:
+    description: PvP training menu
+    usage: /training [stop]
