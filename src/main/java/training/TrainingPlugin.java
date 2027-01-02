@@ -100,7 +100,7 @@ implements Listener {
     public void onEnable() {
         instance = this;
         this.getDataFolder().mkdirs();
-        this.world = new WorldCreator("pvp_training").generator(new ChunkGenerator(this){}).createWorld();
+        this.world = new WorldCreator("pvp_training").generator(new ChunkGenerator(){}).createWorld();
         this.world.setDifficulty(Difficulty.NORMAL);
         this.world.setAutoSave(false);
         this.getServer().getPluginManager().registerEvents((Listener)this, (Plugin)this);
