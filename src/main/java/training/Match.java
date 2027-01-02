@@ -113,14 +113,16 @@ final class Match {
         for (int x = -20; x <= 20; ++x) {
             for (int z = -20; z <= 20; ++z) {
                 for (int y = 63; y <= 94; ++y) {
-                    Material m;
-                    boolean wall;
-                    boolean bl = wall = Math.abs(x) == 20 || Math.abs(z) == 20 || y == 94;
-                    Material material = y == 63 ? Material.BEDROCK : (y == 64 ? ((x + z & 1) == 0 ? Material.SMOOTH_STONE : Material.POLISHED_ANDESITE) : (m = wall ? Material.BARRIER : Material.AIR));
-                    if (y == 64 && this.set.mode == Settings.Mode.CRYSTAL) {
-                        m = Material.OBSIDIAN;
+                    boolean wall = Math.abs(x) == 20 || Math.abs(z) == 20 || y == 94;
+                    Material material;
+                    if (y == 63) {
+                        material = Material.BEDROCK;
+                    } else if (y == 64) {
+                        material = this.set.mode == Settings.Mode.CRYSTAL ? Material.OBSIDIAN : ((x + z & 1) == 0 ? Material.SMOOTH_STONE : Material.POLISHED_ANDESITE);
+                    } else {
+                        material = wall ? Material.BARRIER : Material.AIR;
                     }
-                    this.world.getBlockAt(cx + x, y, z).setType(m, false);
+                    this.world.getBlockAt(cx + x, y, z).setType(material, false);
                 }
             }
         }
