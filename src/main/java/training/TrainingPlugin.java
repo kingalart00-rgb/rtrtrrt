@@ -257,11 +257,13 @@ implements Listener {
             return;
         }
         Entity source = null;
-        if (e instanceof EntityDamageByEntityEvent) {
-            Projectile pr;
-            EntityDamageByEntityEvent by = (EntityDamageByEntityEvent)e;
-            Entity entity = by.getDamager();
-            Entity entity2 = source = entity instanceof Projectile && (entity = (pr = (Projectile)entity).getShooter()) instanceof Entity ? (s = entity) : by.getDamager();
+        if (e instanceof EntityDamageByEntityEvent by) {
+            Entity damager = by.getDamager();
+            if (damager instanceof Projectile pr && pr.getShooter() instanceof Entity shooter) {
+                source = shooter;
+            } else {
+                source = damager;
+            }
         }
         if ((m = this.byBot(e.getEntity())) != null) {
             Player other;
